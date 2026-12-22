@@ -1,6 +1,6 @@
 /**
  * NOSSA HISTÓRIA ❤️
- * Lista oficial das 25 Experiências Românticas e Configurações Iniciais
+ * Dados Iniciais, Modelos de Categorias, Temas Visuais e Frases Motivacionais
  */
 
 const INITIAL_EXPERIENCES = [
@@ -206,11 +206,222 @@ const INITIAL_EXPERIENCES = [
   }
 ];
 
+const VISUAL_THEMES = [
+  {
+    id: "wine-romantic",
+    name: "Vinho Clássico",
+    desc: "O visual original elegante em vinho, blush e marfim.",
+    swatches: ["#5C1322", "#99223B", "#F4CAD3"]
+  },
+  {
+    id: "lavender-dusk",
+    name: "Lavanda & Noite",
+    desc: "Ameixa profundo com lavanda suave e toque poético.",
+    swatches: ["#3B1D5E", "#6D3B9E", "#E5D9F2"]
+  },
+  {
+    id: "olive-sage",
+    name: "Oliva & Areia",
+    desc: "Verde sálvia acolhedor com areia e creme natural.",
+    swatches: ["#2A4235", "#4D725D", "#E4ECE6"]
+  },
+  {
+    id: "ocean-coral",
+    name: "Oceano & Coral",
+    desc: "Azul profundo sereno com detalhes em coral vibrante.",
+    swatches: ["#143642", "#0F8B8D", "#FAD8D6"]
+  },
+  {
+    id: "minimal-mono",
+    name: "Minimalista Grafite",
+    desc: "Preto editorial, cinza quente e branco puro.",
+    swatches: ["#18181B", "#3F3F46", "#E4E4E7"]
+  }
+];
+
+const DEFAULT_COUPLE_CATEGORIES = [
+  { id: "cat_experiencias", name: "Experiências do Casal", emoji: "❤️", color: "#7A1A2E" },
+  { id: "cat_domesticas", name: "Tarefas Domésticas", emoji: "🏠", color: "#5C5564" },
+  { id: "cat_planos", name: "Planos e Objetivos", emoji: "🎯", color: "#A7650C" },
+  { id: "cat_compras", name: "Lista de Compras", emoji: "🛒", color: "#2563EB" },
+  { id: "cat_lugares", name: "Lugares para Conhecer", emoji: "📍", color: "#0F766E" },
+  { id: "cat_filmes", name: "Filmes e Séries", emoji: "🎬", color: "#7C3AED" },
+  { id: "cat_receitas", name: "Receitas para Experimentar", emoji: "🍝", color: "#D97706" },
+  { id: "cat_financas", name: "Organização Financeira", emoji: "💰", color: "#15803D" },
+  { id: "cat_projetos", name: "Projetos Pessoais", emoji: "✨", color: "#DB2777" },
+  { id: "cat_datas", name: "Datas Especiais", emoji: "🎉", color: "#B91C1C" },
+  { id: "cat_metas", name: "Metas Semanais e Mensais", emoji: "📅", color: "#4338CA" }
+];
+
+const CATEGORY_TEMPLATES = [
+  {
+    key: "experiencias",
+    name: "25 Experiências do Casal",
+    emoji: "❤️",
+    color: "#7A1A2E",
+    description: "A lista oficial com 25 desafios românticos e criativos para viverem juntos.",
+    tasks: INITIAL_EXPERIENCES.map(e => ({
+      title: e.title,
+      description: e.description,
+      romanticTip: e.romanticTip,
+      subTag: e.category
+    }))
+  },
+  {
+    key: "domesticas",
+    name: "Tarefas Domésticas",
+    emoji: "🏠",
+    color: "#5C5564",
+    description: "Organize a rotina da casa de forma leve e compartilhada.",
+    tasks: [
+      { title: "Organizar o guarda-roupa e separar doações", description: "Colocar uma música animada e destralhar juntos.", romanticTip: "Dividam um café gelado no meio da tarefa." },
+      { title: "Planejar o cardápio da semana", description: "Escolher refeições práticas e gostosas para os próximos dias.", romanticTip: "Inclua pelo menos um prato favorito de cada um." },
+      { title: "Cuidar das plantas e varanda", description: "Regar, podar folhas secas e renovar o cantinho verde.", romanticTip: "Um ambiente cuidado traz paz para os dois." }
+    ]
+  },
+  {
+    key: "planos",
+    name: "Planos e Objetivos",
+    emoji: "🎯",
+    color: "#A7650C",
+    description: "Sonhos de médio e longo prazo para tirarem do papel.",
+    tasks: [
+      { title: "Planejar a próxima viagem de férias", description: "Pesquisar destinos, hospedagens e montar o roteiro dos sonhos.", romanticTip: "Criem uma pastinha de inspirações juntos." },
+      { title: "Definir 3 grandes objetivos do ano", description: "Conversar sobre metas de carreira, saúde e vida a dois.", romanticTip: "Celebrem cada passo dado em direção aos sonhos." }
+    ]
+  },
+  {
+    key: "compras",
+    name: "Lista de Compras",
+    emoji: "🛒",
+    color: "#2563EB",
+    description: "Mercado, casa e pequenos desejos para não esquecer nada.",
+    tasks: [
+      { title: "Café em grãos ou moído especial", description: "Para os cafés da manhã de fim de semana.", romanticTip: "Nada como o cheiro de café fresco pela casa." },
+      { title: "Frutas, verduras e itens frescos da semana", description: "Abastecer a geladeira com opções saudáveis.", romanticTip: "Escolham uma fruta diferente para experimentar." },
+      { title: "Velas aromáticas ou item de aconchego", description: "Para deixar a sala com clima gostoso à noite.", romanticTip: "Pequenos detalhes mudam o humor do dia." }
+    ]
+  },
+  {
+    key: "lugares",
+    name: "Lugares para Conhecer",
+    emoji: "📍",
+    color: "#0F766E",
+    description: "Restaurantes, cafés, parques, museus e cidades na mira.",
+    tasks: [
+      { title: "Visitar uma cafeteria artesanal nova", description: "Provar um doce diferente e conversar sem pressa.", romanticTip: "Sem olhar o relógio durante o café!" },
+      { title: "Fazer um bate-volta em uma cidade vizinha", description: "Explorar um lugar próximo no sábado ou domingo.", romanticTip: "Levem câmera ou celular carregado para os registros." }
+    ]
+  },
+  {
+    key: "filmes",
+    name: "Filmes e Séries",
+    emoji: "🎬",
+    color: "#7C3AED",
+    description: "O que assistir juntos no sofá com pipoca e cobertor.",
+    tasks: [
+      { title: "Assistir a um filme clássico indicado pelo outro", description: "Cada um escolhe um título marcante para apresentar ao outro.", romanticTip: "Preparem pipoca doce e salgada." },
+      { title: "Começar uma minissérie de mistério ou comédia", description: "Combinado: só assistir quando os dois estiverem juntos!", romanticTip: "Proibido dar spoiler ou assistir escondido!" }
+    ]
+  },
+  {
+    key: "receitas",
+    name: "Receitas para Experimentar",
+    emoji: "🍝",
+    color: "#D97706",
+    description: "Pratos, drinks e sobremesas para cozinhar a dois.",
+    tasks: [
+      { title: "Fazer pizza artesanal em casa", description: "Cada um monta a sua metade com os recheios favoritos.", romanticTip: "Usem avental e façam fotos da massa." },
+      { title: "Preparar sobremesa gelada de fim de semana", description: "Pavê, mousse ou brownie com sorvete.", romanticTip: "Cozinhar junto já é metade do date." }
+    ]
+  },
+  {
+    key: "financas",
+    name: "Organização Financeira",
+    emoji: "💰",
+    color: "#15803D",
+    description: "Clareza, tranquilidade e metas financeiras compartilhadas.",
+    tasks: [
+      { title: "Reunião mensal leve de finanças", description: "Revisar gastos fixos, assinaturas e metas de economia.", romanticTip: "Façam acompanhados de um bom café ou vinho para ficar leve." },
+      { title: "Criar meta para reserva de viagem ou casa", description: "Definir um valor mensal automático para o próximo sonho.", romanticTip: "Cada real guardado é um tijolinho do futuro." }
+    ]
+  },
+  {
+    key: "projetos",
+    name: "Projetos Pessoais",
+    emoji: "✨",
+    color: "#DB2777",
+    description: "Hobbies, leituras, cursos e projetos individuais com apoio mútuo.",
+    tasks: [
+      { title: "Montar um álbum impresso com as melhores fotos do ano", description: "Selecionar as favoritas e revelar ou fazer fotolivro.", romanticTip: "Memórias impressas ganham vida na estante." },
+      { title: "Dedicar 30 min por dia a um hobby criativo", description: "Leitura, desenho, música, idioma ou exercício.", romanticTip: "Apoiar os projetos individuais fortalece o casal." }
+    ]
+  },
+  {
+    key: "datas",
+    name: "Datas Especiais",
+    emoji: "🎉",
+    color: "#B91C1C",
+    description: "Aniversários, comemorações e marcos importantes.",
+    tasks: [
+      { title: "Celebrar aniversário de namoro / casamento", description: "Planejar algo especial com antecedência para não passar em branco.", romanticTip: "Escrevam um bilhete à mão para esse dia." },
+      { title: "Comemorar pequenas vitórias do mês", description: "Um brinde por uma conquista no trabalho, estudo ou rotina.", romanticTip: "Não esperem datas grandes para celebrar a vida." }
+    ]
+  },
+  {
+    key: "metas",
+    name: "Metas Semanais e Mensais",
+    emoji: "📅",
+    color: "#4338CA",
+    description: "Hábitos simples para manter a conexão e a leveza na rotina.",
+    tasks: [
+      { title: "Fazer uma caminhada juntos no fim de semana", description: "30 a 45 minutos ao ar livre para conversar e respirar.", romanticTip: "Ótimo momento para colocar o papo em dia." },
+      { title: "Ter uma noite de jantar à mesa sem TV", description: "Só conversa boa e comida gostosa no meio da semana.", romanticTip: "Transforme a terça-feira em um momento especial." }
+    ]
+  }
+];
+
+const SPACE_TEMPLATES = [
+  {
+    id: "couple-full",
+    name: "Casal Completo ❤️",
+    desc: "Vem com as 25 Experiências Românticas + Tarefas Domésticas, Lista de Compras e Filmes & Séries.",
+    categories: ["experiencias", "domesticas", "compras", "filmes"]
+  },
+  {
+    id: "couple-25",
+    name: "Nossa História (25 Experiências)",
+    desc: "O clássico original focado exclusivamente nos 25 desafios românticos.",
+    categories: ["experiencias"]
+  },
+  {
+    id: "home-routine",
+    name: "Casa, Rotina & Planos 🏠",
+    desc: "Ideal para organizar tarefas de casa, compras, finanças e metas semanais juntos.",
+    categories: ["domesticas", "compras", "financas", "metas"]
+  },
+  {
+    id: "blank",
+    name: "Espaço em Branco ✨",
+    desc: "Comece do zero e crie suas próprias categorias e tarefas do seu jeito.",
+    categories: []
+  }
+];
+
+const MOTIVATIONAL_PHRASES = [
+  "Não queremos apenas passar o tempo juntos. Queremos ter histórias para contar sobre ele.",
+  "Pequenos planos juntos viram grandes histórias para lembrar depois.",
+  "Até montar a lista de compras fica mais leve quando vocês planejam em dupla.",
+  "Transforme a rotina de terça-feira em uma memória de sábado.",
+  "Organizar a vida juntos é uma das formas mais bonitas de cuidar do futuro."
+];
+
 const DEFAULT_SETTINGS = {
+  spaceName: "Nossa História ❤️",
+  subtitle: "Colecionando momentos, construindo memórias.",
   coupleNames: "Nós Dois",
-  partner1: "Amor",
-  partner2: "Amor",
-  anniversaryDate: "", // YYYY-MM-DD
+  participants: ["Nós Dois"],
+  anniversaryDate: "",
   coverPhoto: "",
   theme: "wine-romantic",
   quote: "Não queremos apenas passar o tempo juntos. Queremos ter histórias para contar sobre ele."

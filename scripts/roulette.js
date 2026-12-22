@@ -17,6 +17,21 @@ class RomanticRoulette {
 
   async refresh() {
     this.experiences = await window.storyDB.getAllExperiences();
+    const catSelect = document.getElementById("roulette-category-select");
+    if (catSelect) {
+      const prevVal = catSelect.value || "todas";
+      const categories = await window.storyDB.getAllCategories();
+      catSelect.innerHTML = `<option value="todas">Sortear de Todas as Categorias</option>`;
+      categories.forEach(cat => {
+        const opt = document.createElement("option");
+        opt.value = cat.id;
+        opt.textContent = `${cat.emoji} ${cat.name}`;
+        catSelect.appendChild(opt);
+      });
+      if (Array.from(catSelect.options).some(o => o.value === prevVal)) {
+        catSelect.value = prevVal;
+      }
+    }
   }
 
   bindEvents() {
@@ -51,8 +66,14 @@ class RomanticRoulette {
     if (this.isSpinning) return;
     await this.refresh();
 
-    // Filtrar apenas as NÃO CONCLUÍDAS
-    const available = this.experiences.filter(exp => exp.status !== "concluida");
+    // Filtrar apenas as NÃO CONCLUÍDAS (e pela categoria selecionada, se houver)
+    const catSelect = document.getElementById("roulette-category-select");
+    const selectedCat = catSelect ? catSelect.value : "todas";
+    const available = this.experiences.filter(exp => {
+      if (exp.status === "concluida") return false;
+      if (selectedCat !== "todas" && exp.categoryId !== selectedCat) return false;
+      return true;
+    });
 
     const container = document.getElementById("roulette-card-box");
     const numberEl = document.getElementById("roulette-number-badge");

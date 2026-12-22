@@ -3,13 +3,14 @@
  * Service Worker para funcionamento Offline PWA
  */
 
-const CACHE_NAME = "nossa-historia-v1";
+const CACHE_NAME = "nossa-historia-v4";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
   "./styles/main.css",
   "./styles/components.css",
   "./scripts/data.js",
+  "./scripts/auth.js",
   "./scripts/db.js",
   "./scripts/calendar.js",
   "./scripts/gallery.js",

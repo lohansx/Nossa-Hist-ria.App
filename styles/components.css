@@ -1084,3 +1084,453 @@
   font-size: 2rem;
   cursor: pointer;
 }
+
+
+/* ===================================================================
+   NOVOS COMPONENTES: MULTI-ESPAÇOS, CATEGORIAS EDITÁVEIS E TEMAS
+   =================================================================== */
+
+/* Space Switcher e Botão de Conta no Header */
+.space-switcher-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-full);
+  background: var(--blush-100);
+  border: 1px solid rgba(122, 26, 46, 0.14);
+  color: var(--wine-900);
+  font-size: 0.82rem;
+  font-weight: 700;
+  max-width: 190px;
+  transition: all var(--transition-fast);
+}
+
+.space-switcher-btn:hover {
+  background: var(--blush-200);
+  transform: translateY(-1px);
+}
+
+.space-switcher-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.space-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--wine-600);
+  flex-shrink: 0;
+}
+
+.account-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.8rem;
+  border-radius: var(--radius-full);
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  color: var(--dark-800);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.account-pill-btn:hover {
+  border-color: var(--wine-500);
+  color: var(--wine-800);
+  background: var(--blush-50);
+}
+
+/* Resumo de Categorias na Home */
+.home-categories-section {
+  margin-top: 0.5rem;
+}
+
+.home-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.home-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.85rem;
+}
+
+.home-cat-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(122, 26, 46, 0.08);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.home-cat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--blush-300);
+}
+
+.home-cat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.home-cat-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--wine-900);
+}
+
+.home-cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+
+.home-cat-bar {
+  height: 6px;
+  background: var(--blush-100);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.home-cat-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.5s ease;
+}
+
+/* Barra de Ações do Checklist */
+.checklist-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.category-filter-bar {
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  padding: 0.25rem 0 0.5rem;
+  scrollbar-width: thin;
+}
+
+.cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.81rem;
+  font-weight: 600;
+  background: var(--white);
+  color: var(--dark-700);
+  border: 1.5px solid var(--gray-200);
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.cat-pill:hover {
+  border-color: var(--wine-400);
+  background: var(--blush-50);
+}
+
+.cat-pill.active {
+  background: var(--wine-800);
+  color: var(--white);
+  border-color: var(--wine-800);
+  box-shadow: var(--shadow-sm);
+}
+
+.view-mode-toggle {
+  display: inline-flex;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-full);
+  padding: 3px;
+  gap: 2px;
+}
+
+.view-mode-btn {
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+
+.view-mode-btn.active {
+  background: var(--wine-800);
+  color: var(--white);
+}
+
+/* Modo Lista Compacta (Ideal para Compras e Tarefas Rápidas) */
+.checklist-compact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.compact-task-row {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.1rem;
+  border: 1px solid rgba(122, 26, 46, 0.08);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  transition: all var(--transition-fast);
+}
+
+.compact-task-row:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--blush-300);
+}
+
+.compact-task-row.status-concluida {
+  background: var(--blush-50);
+  opacity: 0.85;
+}
+
+.compact-task-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.compact-check-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--wine-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: transparent;
+  background: var(--white);
+  transition: all var(--transition-fast);
+}
+
+.compact-check-btn.checked {
+  background: var(--wine-700);
+  border-color: var(--wine-700);
+  color: var(--white);
+}
+
+.compact-task-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.compact-task-title {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--dark-900);
+  word-break: break-word;
+}
+
+.compact-task-row.status-concluida .compact-task-title {
+  text-decoration: line-through;
+  color: var(--gray-600);
+}
+
+.compact-task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  font-size: 0.76rem;
+  color: var(--gray-600);
+}
+
+.compact-task-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+/* Cards de Temas Visuais */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 0.65rem;
+}
+
+.theme-option {
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  cursor: pointer;
+  background: var(--white);
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.theme-option:hover {
+  border-color: var(--wine-400);
+}
+
+.theme-option.active {
+  border-color: var(--wine-700);
+  background: var(--blush-50);
+  box-shadow: var(--shadow-sm);
+}
+
+.theme-swatches {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 0.45rem;
+}
+
+.theme-swatch-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Gerenciador de Categorias e Espaços */
+.manager-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.manager-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--blush-50);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+}
+
+.manager-item-row.is-active-space {
+  border-color: var(--wine-600);
+  background: var(--blush-100);
+}
+
+.template-pack-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  transition: all var(--transition-fast);
+}
+
+.template-pack-card:hover {
+  border-color: var(--wine-400);
+  box-shadow: var(--shadow-sm);
+}
+
+.share-link-box {
+  background: var(--blush-50);
+  border: 1px dashed var(--wine-400);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.participant-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--blush-100);
+  color: var(--wine-900);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .header-inner {
+    padding: 0.65rem 0.75rem;
+    gap: 0.35rem;
+  }
+  .brand-link {
+    min-width: 0;
+    flex: 1;
+  }
+  .brand-logo-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+  .brand-text-wrap {
+    min-width: 0;
+  }
+  .brand-subtitle {
+    display: none;
+  }
+  .brand-title {
+    font-size: 0.96rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .space-switcher-btn {
+    max-width: 105px;
+    padding: 0.32rem 0.5rem;
+    font-size: 0.72rem;
+  }
+  .account-pill-btn {
+    padding: 0.35rem 0.45rem;
+  }
+  .account-pill-btn span.account-label {
+    display: none;
+  }
+  .header-actions {
+    gap: 0.3rem;
+    flex-shrink: 0;
+  }
+  .btn-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .romantic-banner {
+    padding: 1.5rem 1.1rem;
+  }
+  .banner-title {
+    font-size: 1.75rem;
+  }
+  .app-container {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+}
